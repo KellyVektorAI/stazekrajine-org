@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import { LegalDocument, type LegalSection } from "@/components/LegalDocument";
 
-export const metadata: Metadata = {
-  title: "Politika privatnosti",
-  description: "Zaštita ličnih podataka pri kontaktu, članstvu, volontiranju i korištenju sajta Udruženja građana Staze Krajine.",
-};
+
 
 const sections: LegalSection[] = [
   { title: "1. Ko je odgovoran za podatke?", paragraphs: [
@@ -30,7 +28,7 @@ const sections: LegalSection[] = [
     "Podatke ne prodajemo. Podaci se mogu dostaviti institucijama kada postoji pravna obaveza ili za konkretnu saradnju uz odgovarajući osnov i obavještenje."
   ] },
   { title: "6. Kolačići i vanjski sadržaji", paragraphs: [
-    "Sajt može koristiti tehničke funkcije hostinga, a stranica „O nama“ uključuje video sadržaj sa YouTube servisa u režimu poboljšane privatnosti (youtube-nocookie.com). To ne isključuje sve mrežne zahtjeve niti obradu tehničkih podataka od pružaoca videa.",
+    "Sajt može koristiti tehničke funkcije hostinga, a početna stranica uključuje video sadržaj sa YouTube servisa u režimu poboljšane privatnosti (youtube-nocookie.com). To ne isključuje sve mrežne zahtjeve niti obradu tehničkih podataka od pružaoca videa.",
     "Detalji se nalaze na zasebnoj stranici „Kolačići i vanjske usluge“. Eventualni neobavezni analitički ili marketinški alati zahtijevaju tehničku provjeru i odgovarajući izbor korisnika prije aktivacije."
   ] },
   { title: "7. Koliko dugo čuvamo podatke?", paragraphs: [
@@ -47,6 +45,13 @@ const sections: LegalSection[] = [
   ] }
 ];
 
+export const metadata = pageMetadata("/privatnost", "Politika privatnosti", "Zaštita ličnih podataka pri kontaktu, članstvu, volontiranju i korištenju sajta Udruženja građana Staze Krajine.");
+
 export default function PrivatnostPage() {
-  return <LegalDocument title="Politika privatnosti" description="Kako Udruženje građana „Staze Krajine“ postupa s podacima posjetilaca, zainteresovanih članova, volontera i partnera." sections={sections} />;
+  return (
+    <>
+      <PageData path="/privatnost" title="Politika privatnosti" />
+    <LegalDocument title="Politika privatnosti" description="Kako Udruženje građana „Staze Krajine“ postupa s podacima posjetilaca, zainteresovanih članova, volontera i partnera." sections={sections} />
+    </>
+  );
 }

@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import { PageHero, Section } from "@/components/Section";
 
-export const metadata: Metadata = {
-  title: "Projekti i inicijative",
-  description:
-    "Pregled ključnih projekata Udruženja građana Staze Krajine: mreža staza, edukacija domaćinstava, održivi turistički registar i podrška donatora.",
-};
+
 
 const projects = [
   {
@@ -24,20 +21,35 @@ const projects = [
     title: "Održivi turistički registar regije",
     tag: "Digitalizacija",
     description:
-      "Centralizovan, javno dostupan registar provjerenih turističkih ponuda, staza i usluga u Krajini, zasnovan na principima održivosti.",
+      "Cilj inicijative je objediniti provjerene podatke o stazama i lokalnoj ponudi. Postojeći vodiči dostupni su na KrajinaTour.ba.",
   },
 ];
+
+export const metadata = pageMetadata("/projekti", "Projekti i inicijative", "Pregled ključnih projekata Udruženja građana Staze Krajine: mreža staza, edukacija domaćinstava, održivi turistički registar i podrška donatora.");
 
 export default function ProjektiPage() {
   return (
     <>
+      <PageData path="/projekti" title="Projekti i inicijative" />
       <PageHero
         eyebrow="Projekti i inicijative"
         title="Konkretni koraci ka održivom turizmu Krajine"
         description="Naši projekti povezuju teren, zajednicu i digitalne alate — od signalizacije na stazama do edukacije domaćinstava i javnog registra ponude."
       />
 
-      <Section>
+      <Section title="KrajinaTour – regionalni pilot">
+        <p>Prvi pilot povezuje lokalne vodiče, mapu i planer putovanja. Primjer objavljenog sadržaja je banjalučka transverzala od Mejdana do Šibova.</p>
+        <div className="mt-4 flex flex-wrap gap-5 font-semibold underline">
+          <a href="https://krajinatour.ba/banjalucka-transverzala/">Vodič za transverzalu</a>
+          <a href="https://www.krajinatour.org/">Otvorite planer putovanja</a>
+          <a href="/clanstvo?interes=staza">Predložite dopunu s terena</a>
+        </div>
+      </Section>
+      <Section title="Susret u hotelu Bosna">
+        <p>Udruženje je u Banjoj Luci organizovalo predstavljanje turističkih potencijala Krajine uz prezentacije i projekciju promotivnog filma.</p>
+        <a className="mt-4 inline-block font-semibold underline" href="https://krajinatour.ba/krajina-tour-odrzan-specijalni-dogadjaj-u-hotelu-bosna/">Pogledajte izvještaj sa događaja</a>
+      </Section>
+      <Section title="Inicijative za saradnju">
         <div className="grid gap-6 lg:grid-cols-3">
           {projects.map((p) => (
             <div

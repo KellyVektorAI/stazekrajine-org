@@ -1,45 +1,23 @@
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import { Section } from "@/components/Section";
 import Link from "next/link";
-import { ConsentVideo } from "@/components/ConsentVideo";
+import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "O nama | Udruženje građana Staze Krajine",
-  description:
-    "Saznajte više o misiji, viziji i timu udruženja građana Staze Krajine. Nevladina i neprofitna organizacija posvećena razvoju održivog turizma.",
-  keywords: [
-    "staze krajine o nama",
-    "planinarenje krajina",
-    "outdoor turizam bosna",
-    "udruzenje gradana krajina",
-  ],
-  openGraph: {
-    title: "O nama | Staze Krajine",
-    description:
-      "Saznajte više o misiji, viziji i timu udruženja građana Staze Krajine.",
-    url: "https://stazekrajine.org/o-nama",
-    siteName: "Staze Krajine",
-    images: [
-      {
-        url: "https://stazekrajine.org/hero.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Planinske staze Krajine - O nama",
-      },
-    ],
-    type: "website",
-  },
-};
+
 
 const team = [
-  { name: "Nikola Macan", role: "Predsjednik Udruženja", phone: "+387 63 584 536" },
-  { name: "Igor Kelečević", role: "Osnivač i autor", phone: "+387 65 210 302" },
-  { name: "Tamara Mirnić", role: "Sekretar Udruženja", phone: "+387 66 927 522" },
+  { image: "/tim/nikola.webp", name: "Nikola Macan", role: "Predsjednik Udruženja", phone: "+387 63 584 536" },
+  { image: "/tim/igor.webp", name: "Igor Kelečević", role: "Osnivač i autor", phone: "+387 65 210 302" },
+  { image: "/tim/tamara.webp", name: "Tamara Mirnić", role: "Sekretar Udruženja", phone: "+387 66 927 522" },
 ];
+
+export const metadata = pageMetadata("/o-nama", "O nama", "Saznajte više o misiji, viziji i timu udruženja građana Staze Krajine. Nevladina i neprofitna organizacija posvećena razvoju održivog turizma.");
 
 export default function AboutPage() {
   return (
     <>
+      <PageData path="/o-nama" title="O nama" type="AboutPage" />
       <section className="bg-forest-50 py-16 text-center sm:py-20">
         <div className="mx-auto max-w-4xl px-5">
           <span className="inline-block rounded-full bg-forest-100 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-forest-700">
@@ -55,9 +33,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="mx-auto my-8 max-w-5xl px-4 sm:px-6 lg:px-8">
-        <ConsentVideo videoId="DOClrinYdPM" title="Staze Krajine" />
-      </div>
+
 
       <Section title="Misija i vizija">
         <div className="grid gap-6 sm:grid-cols-2">
@@ -91,9 +67,10 @@ export default function AboutPage() {
             <li><a className="font-semibold underline" href="https://krajinatour.ba/">KrajinaTour.ba</a> — urednički turistički vodiči, lokalne priče, destinacije i smještaj.</li>
             <li><a className="font-semibold underline" href="https://krajinatour.org/">KrajinaTour.org</a> — interaktivne mape i planer putovanja; pojedine integracije uvode se postepeno.</li>
             <li><a className="font-semibold underline" href="https://kellyvektor.tech/">KellyVektor.tech</a> — poslovni portal zasebne tehnološke kompanije „Kelly Vektor AI“ d.o.o., partnera na određenim digitalnim projektima.</li>
+            <li><a className="font-semibold underline" href="https://www.krajinaquest.tech/">KrajinaQuest</a> — igre i kvizovi o mjestima i baštini Krajine.</li>
           </ul>
           <p>
-            Udruženje i tehnološka kompanija su odvojena pravna lica sa zasebnim odgovornostima. Prikaz planirane inicijative ne predstavlja tvrdnju da su projektna sredstva već odobrena ili da je svaka usluga aktivna.
+            Udruženje i Kelly Vektor AI d.o.o. su zasebna pravna lica. Udruženje prikuplja i provjerava rute, priče i fotografije s terena. Kelly Vektor AI razvija i održava softver, planer i asistenta Krajišnik AI. Krajina je prvi pilot regionalne AI mreže.
           </p>
           <p>
             Za upoznavanje aktivnosti udruženja posjetite <Link className="font-semibold underline" href="/projekti">Projekte</Link>, a za članstvo, volontiranje i saradnju <Link className="font-semibold underline" href="/clanstvo">Članstvo i kontakt</Link>.
@@ -103,14 +80,12 @@ export default function AboutPage() {
 
       <Section title="Vodstvo i tim" tone="muted">
         <div className="grid gap-6 sm:grid-cols-3">
-          {team.map((m, idx) => (
+          {team.map((m) => (
             <div
-              key={idx}
+              key={m.name}
               className="flex flex-col items-center rounded-2xl border border-forest-100 bg-white p-6 text-center shadow-sm"
             >
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-forest-100 text-xl font-bold text-forest-800">
-                {idx + 1}
-              </div>
+              <Image src={m.image} alt={m.name} width={160} height={160} className="rounded-full" />
               <h3 className="mt-4 font-semibold text-forest-900">{m.name}</h3>
               <p className="text-sm font-medium text-forest-600">{m.role}</p>
               <a className="mt-2 text-sm text-forest-700 underline" href={`tel:${m.phone.replace(/ /g, "")}`}>{m.phone}</a>

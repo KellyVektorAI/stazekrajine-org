@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import Link from "next/link";
 import { PageHero, Section } from "@/components/Section";
 
-export const metadata: Metadata = {
-  title: "Partnerstva i mreža",
-  description:
-    "Kategorije partnera Udruženja građana Staze Krajine i proces prijave za partnerstvo: gradovi, DMO, ugostitelji, donatori i razvojne agencije.",
-};
+
 
 const categories = [
   {
@@ -45,15 +42,22 @@ const steps = [
   },
 ];
 
+export const metadata = pageMetadata("/partnerstva", "Partnerstva i mreža", "Kategorije partnera Udruženja građana Staze Krajine i proces prijave za partnerstvo: gradovi, DMO, ugostitelji, donatori i razvojne agencije.");
+
 export default function PartnerstvaPage() {
   return (
     <>
+      <PageData path="/partnerstva" title="Partnerstva i mreža" />
       <PageHero
         eyebrow="Partnerstva i mreža"
         title="Gradimo mrežu zajedno sa zajednicom"
         description="Partnerstva su temelj svih naših projekata — od lokalnih samouprava i turističkih organizacija do ugostitelja, donatora i razvojnih agencija."
       />
 
+      <Section title="Tehnološki partner">
+        <p>Kelly Vektor AI d.o.o. razvija mapu, planer i AI alate za KrajinaTour. Udruženje doprinosi lokalnim znanjem i provjerenim podacima s terena.</p>
+        <a className="mt-4 inline-block font-semibold underline" href="https://www.kellyvektor.tech/case-study/krajinatour">Kako radi KrajinaTour pilot</a>
+      </Section>
       <Section title="Kategorije partnera">
         <div className="grid gap-6 sm:grid-cols-3">
           {categories.map((c) => (
@@ -89,7 +93,7 @@ export default function PartnerstvaPage() {
         </ol>
         <div className="mt-10 text-center">
           <Link
-            href="/clanstvo"
+            href="/clanstvo?interes=partnerstvo"
             className="inline-block rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-sand-50 transition-colors hover:bg-[#ff8e29]"
           >
             Prijavi se kao partner

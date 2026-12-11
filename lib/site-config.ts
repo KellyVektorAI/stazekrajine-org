@@ -17,8 +17,8 @@ export const siteConfig = {
   // nakon aktivacije Workspace-a.
   contactEmail: "stazekrajine@gmail.com",
   infoEmail: "stazekrajine@gmail.com",
-  address: "Kolubarska 13, Banja Luka, Bosna i Hercegovina",
-  registrationNumber: "F-1-46/20 (APIF Banja Luka)",
+  address: "Kolubarska 13, 78000 Banja Luka, Bosna i Hercegovina",
+  registrationNumber: "F-1-46/20 (Osnovni sud u Banjoj Luci)",
   taxId: "4404626940003",
   registrationBody:
     "Agencija za posredničke, informatičke i finansijske usluge (APIF) Banja Luka",

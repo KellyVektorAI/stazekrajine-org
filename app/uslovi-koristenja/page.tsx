@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import { LegalDocument, type LegalSection } from "@/components/LegalDocument";
 
-export const metadata: Metadata = {
-  title: "Uslovi korištenja",
-  description: "Uslovi upotrebe informativnog sajta Udruženja građana Staze Krajine, projektnih materijala i obrazaca za iskazivanje interesa.",
-};
+
 
 const sections: LegalSection[] = [
   { title: "1. Namjena i izdavač sajta", paragraphs: [
@@ -39,6 +37,13 @@ const sections: LegalSection[] = [
   ] }
 ];
 
+export const metadata = pageMetadata("/uslovi-koristenja", "Uslovi korištenja", "Uslovi upotrebe informativnog sajta Udruženja građana Staze Krajine, projektnih materijala i obrazaca za iskazivanje interesa.");
+
 export default function UsloviKoristenjaPage() {
-  return <LegalDocument title="Uslovi korištenja" description="Pravila pristupa sadržaju, iskazivanja interesa za članstvo i razumijevanja projekata udruženja." sections={sections} />;
+  return (
+    <>
+      <PageData path="/uslovi-koristenja" title="Uslovi korištenja" />
+    <LegalDocument title="Uslovi korištenja" description="Pravila pristupa sadržaju, iskazivanja interesa za članstvo i razumijevanja projekata udruženja." sections={sections} />
+    </>
+  );
 }

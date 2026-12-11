@@ -5,13 +5,13 @@ import { interestTypes, siteConfig } from "@/lib/site-config";
 
 type Status = "idle" | "success" | "error";
 
-export function ContactForm() {
+export function ContactForm({ initialInterest }: { initialInterest: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [values, setValues] = useState({
     name: "",
     email: "",
     phone: "",
-    interest: interestTypes[0] as string,
+    interest: initialInterest,
     message: "",
   });
 
@@ -48,7 +48,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Ime i prezime / Naziv organizacije" required>
           <input
@@ -108,11 +108,12 @@ export function ContactForm() {
           value={values.message}
           onChange={handleChange}
           rows={5}
-          placeholder="Recite nam kako biste željeli da se uključite..."
+          placeholder={values.interest === "Prijava lokacije/staze" ? "Navedite mjesto, opis staze i po mogućnosti poveznicu na kartu." : "Recite nam kako biste željeli da se uključite..."}
           className={inputClass}
         />
       </Field>
 
+      <p className="text-sm text-forest-700">Prijavu šaljete iz svog programa za e-poštu nakon pregleda poruke.</p>
       <button
         type="submit"
         className="rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-sand-50 transition-colors hover:bg-[#ff8e29]"

@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import { LegalDocument, type LegalSection } from "@/components/LegalDocument";
 
-export const metadata: Metadata = {
-  title: "Kolačići i vanjske usluge",
-  description: "Informacije o tehničkoj pohrani, YouTube videu, hostingu i vanjskim povezanim servisima na StazeKrajine.org.",
-};
+
 
 const sections: LegalSection[] = [
   { title: "1. Kolačići i slične tehnologije", paragraphs: [
@@ -12,7 +10,7 @@ const sections: LegalSection[] = [
     "Ne tvrdimo da su marketinški ili analitički kolačići aktivni bez potvrde produkcijske konfiguracije. Hosting i zaštitni sistemi mogu postaviti tehničke kolačiće neophodne za rad."
   ] },
   { title: "2. Ugrađeni YouTube video", paragraphs: [
-    "Na stranici „O nama“ može se prikazati YouTube video kroz domenu youtube-nocookie.com. Režim poboljšane privatnosti ne garantuje da nema nikakve komunikacije ili obrade tehničkih podataka na strani pružaoca videa.",
+    "Na početnoj stranici može se prikazati YouTube video kroz domenu youtube-nocookie.com. Režim poboljšane privatnosti ne garantuje da nema nikakve komunikacije ili obrade tehničkih podataka na strani pružaoca videa.",
     "Video se učitava tek kada posjetilac odabere njegov prikaz. Pokretanjem videa pristajete na povezivanje sa servisom treće strane; njegovi uslovi i politika privatnosti primjenjuju se na tu funkciju."
   ] },
   { title: "3. Vanjske poveznice", paragraphs: [
@@ -27,6 +25,13 @@ const sections: LegalSection[] = [
   ] }
 ];
 
+export const metadata = pageMetadata("/kolacici", "Kolačići i vanjske usluge", "Informacije o tehničkoj pohrani, YouTube videu, hostingu i vanjskim povezanim servisima na StazeKrajine.org.");
+
 export default function KolaciciPage() {
-  return <LegalDocument title="Kolačići i vanjske usluge" description="Transparentno o tehničkoj pohrani, ugrađenim sadržajima i pravima posjetilaca." sections={sections} />;
+  return (
+    <>
+      <PageData path="/kolacici" title="Kolačići i vanjske usluge" />
+    <LegalDocument title="Kolačići i vanjske usluge" description="Transparentno o tehničkoj pohrani, ugrađenim sadržajima i pravima posjetilaca." sections={sections} />
+    </>
+  );
 }

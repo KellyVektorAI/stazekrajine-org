@@ -1,3 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
+import { ConsentVideo } from "@/components/ConsentVideo";
+import { channel } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { Section } from "@/components/Section";
@@ -23,9 +27,12 @@ const pillars = [
   },
 ];
 
+export const metadata = pageMetadata("/", "Priroda, baština i održivi turizam", "Upoznajte Udruženje Staze Krajine iz Banje Luke, istražite lokalne projekte, predložite stazu ili se uključite kao volonter i partner.");
+
 export default function Home() {
   return (
     <>
+      <PageData path="/" title="Priroda, baština i održivi turizam" />
       <section className="overflow-hidden bg-forest-50">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
           <div>
@@ -33,12 +40,10 @@ export default function Home() {
               Udruženje građana
             </span>
             <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-forest-900 sm:text-4xl md:text-5xl">
-              Udruženje građana Staze Krajine — razvoj, promocija i
-              digitalizacija održivog turizma
+              Staze Krajine – udruženje za prirodu, baštinu i održivi turizam
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-forest-700">
-              Povezujemo lokalne zajednice, outdoor infrastrukturu i moderne
-              digitalne modele za očuvanje i promociju Krajine.
+              S mještanima bilježimo rute, fotografije i priče iz Krajine. Poznajete stazu koju vrijedi sačuvati? Javite nam gdje se nalazi.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -48,10 +53,10 @@ export default function Home() {
                 Istraži projekte
               </Link>
               <Link
-                href="/clanstvo"
+                href="/clanstvo?interes=staza"
                 className="rounded-full border border-forest-300 px-6 py-3 text-sm font-semibold text-forest-800 transition-colors hover:border-[#ff8e29] hover:bg-[#ff8e29]/10 hover:text-[#ff8e29]"
               >
-                Postani partner / član
+                Predložite stazu
               </Link>
             </div>
           </div>
@@ -67,6 +72,17 @@ export default function Home() {
         </div>
       </section>
 
+      <Section title="Banjalučka transverzala">
+        <p>Od Mejdana kroz Suturliju do Šibova, naš vodič prati mjesta duž banjalučke transverzale.</p>
+        <a className="mt-4 inline-block font-semibold underline" href="https://krajinatour.ba/banjalucka-transverzala/">Pročitajte vodič na KrajinaTour.ba</a>
+      </Section>
+      <Section title="Krajina kroz naš kadar" tone="muted">
+        <ConsentVideo videoId="jBTLKus-dYE" title="Krajina Tour Promo Video" />
+        <div className="mt-4 flex flex-wrap gap-5 font-semibold underline">
+          <a href="https://www.youtube.com/watch?v=jBTLKus-dYE">Pogledajte video na YouTubeu</a>
+          <a href={channel}>Pratite Staze Krajine na YouTubeu</a>
+        </div>
+      </Section>
       <Section
         title="Tri stuba našeg djelovanja"
         description="Sve što radimo oslanja se na saradnju lokalnih zajednica, struke i digitalnih alata."

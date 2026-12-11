@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageData } from "@/components/PageData";
 import { PageHero, Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Članstvo i kontakt",
-  description:
-    "Prijavite interes za članstvo, volontiranje ili partnerstvo sa Udruženjem građana Staze Krajine, ili nas kontaktirajte direktno.",
-};
 
-export default function ClanstvoPage() {
+
+export const metadata = pageMetadata("/clanstvo", "Članstvo i kontakt", "Prijavite interes za članstvo, volontiranje ili partnerstvo sa Udruženjem građana Staze Krajine, ili nas kontaktirajte direktno.");
+
+export default async function ClanstvoPage({ searchParams }: PageProps<"/clanstvo">) {
+  const { interes } = await searchParams;
+  const initialInterest = interes === "partnerstvo" ? "Partnerstvo" : interes === "staza" ? "Prijava lokacije/staze" : "Članstvo";
   return (
     <>
+      <PageData path="/clanstvo" title="Članstvo i kontakt" type="ContactPage" />
       <PageHero
         eyebrow="Članstvo i kontakt"
         title="Postanite dio mreže Staze Krajine"
@@ -28,7 +30,7 @@ export default function ClanstvoPage() {
               Polja označena sa * su obavezna.
             </p>
             <div className="mt-6">
-              <ContactForm />
+              <ContactForm key={initialInterest} initialInterest={initialInterest} />
             </div>
           </div>
 
