@@ -9,23 +9,17 @@ export function ConsentVideo({ videoId, title }: { videoId: string; title: strin
       {allowed ? (
         <iframe
           className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${videoId}?controls=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&controls=1&rel=0`}
           title={title}
-          loading="lazy"
+          loading="eager"
           referrerPolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         />
       ) : (
-        <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center text-sand-50">
-          <p className="max-w-lg text-base font-semibold sm:text-xl">Video: {title}</p>
-          <p className="max-w-lg text-sm leading-relaxed text-sand-100">
-            Aktiviranjem videa uspostavlja se veza sa YouTube servisom, koji može obraditi tehničke podatke o vašoj posjeti.
-          </p>
-          <button type="button" onClick={() => setAllowed(true)} className="rounded-full bg-sand-50 px-6 py-3 text-sm font-semibold text-forest-900 hover:bg-sand-100">
-            Prikaži video
-          </button>
-        </div>
+        <button type="button" onClick={() => setAllowed(true)} aria-label={`Pokreni video na YouTubeu: ${title}`} className="relative flex h-full w-full items-center justify-center bg-cover bg-center focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-white" style={{ backgroundImage: `url(/video/${videoId}.webp)` }}>
+          <span aria-hidden="true" className="rounded-2xl bg-red-700 px-5 py-2 text-3xl text-white shadow-lg">▶</span>
+        </button>
       )}
     </div>
   );
