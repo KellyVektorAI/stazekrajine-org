@@ -32,21 +32,9 @@ export const metadata: Metadata = {
 };
 
 const team = [
-  {
-    name: "Igor Kelečević",
-    role: "Predsjednik udruženja",
-    contact: "Kontakt: +387 65 210 302",
-  },
-  {
-    name: "Tamara Mirnić",
-    role: "Sekretar",
-    bio: "Kontakt: +387 66 927 522",
-  },
-  {
-    name: "Nikola Macan",
-    role: "Grafički dizajner",
-    bio: "Kontakt: +387 63 584 536",
-  },
+  { name: "Nikola Macan", role: "Predsjednik Udruženja", phone: "+387 63 584 536" },
+  { name: "Igor Kelečević", role: "Osnivač i autor", phone: "+387 65 210 302" },
+  { name: "Tamara Mirnić", role: "Sekretar Udruženja", phone: "+387 66 927 522" },
 ];
 
 export default function AboutPage() {
@@ -125,12 +113,7 @@ export default function AboutPage() {
               </div>
               <h3 className="mt-4 font-semibold text-forest-900">{m.name}</h3>
               <p className="text-sm font-medium text-forest-600">{m.role}</p>
-              {m.contact && (
-                <p className="mt-2 text-xs text-forest-700">{m.contact}</p>
-              )}
-              {m.bio && (
-                <p className="mt-2 text-xs text-forest-600">{m.bio}</p>
-              )}
+              <a className="mt-2 text-sm text-forest-700 underline" href={`tel:${m.phone.replace(/ /g, "")}`}>{m.phone}</a>
             </div>
           ))}
         </div>
