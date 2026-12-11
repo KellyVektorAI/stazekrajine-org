@@ -12,7 +12,7 @@ const team = [
   { image: "/tim/tamara.webp", name: "Tamara Mirnić", role: "Sekretar Udruženja", phone: "+387 66 927 522" },
 ];
 
-export const metadata = pageMetadata("/o-nama", "O nama", "Saznajte više o misiji, viziji i timu udruženja građana Staze Krajine. Nevladina i neprofitna organizacija posvećena razvoju održivog turizma.");
+export const metadata = pageMetadata("/o-nama", "O Udruženju i ljudima na terenu", "Upoznajte tim Staza Krajine u Banjoj Luci, način prikupljanja lokalnih priča i saradnju s KrajinaTour.ba i kompanijom Kelly Vektor AI.");
 
 export default function AboutPage() {
   return (
@@ -35,6 +35,12 @@ export default function AboutPage() {
 
 
 
+      <Section title="Kako bilježimo znanje s terena">
+        <div className="grid gap-6 text-base leading-7 text-forest-800 md:grid-cols-2">
+          <p>Dobar opis staze počinje onim što mještanin primijeti, a posjetilac lako previdi: gdje se silazi s puta, kako se zove rukavac ili na kojem račvanju nedostaje oznaka. Zato uz prijedlog tražimo mjesto, opis i datum zapažanja. Fotografija s prepoznatljivim detaljem pomaže nam da razumijemo na koji se dio puta informacija odnosi.</p>
+          <p>Na portalu KrajinaTour.ba putnici čitaju vodiče. Na ovoj stranici možete upoznati ljude koji prikupljaju lokalne priče i javiti se ako imate dopunu, stariji zapis ili fotografiju za koju možete navesti autora.</p>
+        </div>
+      </Section>
       <Section title="Misija i vizija">
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="rounded-2xl border border-forest-100 bg-white p-6 shadow-sm">

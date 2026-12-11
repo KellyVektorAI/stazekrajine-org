@@ -25,7 +25,7 @@ const projects = [
   },
 ];
 
-export const metadata = pageMetadata("/projekti", "Projekti i inicijative", "Pregled ključnih projekata Udruženja građana Staze Krajine: mreža staza, edukacija domaćinstava, održivi turistički registar i podrška donatora.");
+export const metadata = pageMetadata("/projekti", "Projekti održivog turizma u Krajini", "Od Banjalučke transverzale do vodiča za Šipovo: pogledajte turističke projekte, rezultate terenskog rada i mogućnosti uključivanja.");
 
 export default function ProjektiPage() {
   return (
@@ -48,6 +48,12 @@ export default function ProjektiPage() {
       <Section title="Susret u hotelu Bosna">
         <p>Udruženje je u Banjoj Luci organizovalo predstavljanje turističkih potencijala Krajine uz prezentacije i projekciju promotivnog filma.</p>
         <a className="mt-4 inline-block font-semibold underline" href="https://krajinatour.ba/krajina-tour-odrzan-specijalni-dogadjaj-u-hotelu-bosna/">Pogledajte izvještaj sa događaja</a>
+      </Section>
+      <Section title="Tri pogleda na okolinu Šipova">
+        <div className="grid gap-6 text-base leading-7 text-forest-800 md:grid-cols-2">
+          <p>Rukavci Janja, pećinske dvorane i ostaci Sokograda traže različite informacije za obilazak. Na Janjskim otokama čitaocu znači opis prolaza uz vodu. Kod Vaganske pećine važno je provjeriti prilaz i mogućnost posjete, dok kod Sokograda pomaže opis staze kroz područje Sokočnice.</p>
+          <p>Naša tri izdvojena vodiča možete otvoriti s naslovne stranice. Za dopunu pojedinog vodiča navedite naziv mjesta i dio opisa na koji se vaše zapažanje odnosi.</p>
+        </div>
       </Section>
       <Section title="Inicijative za saradnju">
         <div className="grid gap-6 lg:grid-cols-3">

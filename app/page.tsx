@@ -6,6 +6,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { Section } from "@/components/Section";
 
+const guides = [
+  {
+    "title": "Janjske otoke",
+    "alt": "Drvene kućice uz slapove rijeke Janj u Janjskim otokama",
+    "image": "/vodici/janjske-otoke.webp",
+    "url": "https://krajinatour.ba/janjske-otoke-sipovo/"
+  },
+  {
+    "title": "Sokograd",
+    "alt": "Sokograd i kanjon Sokočnice",
+    "image": "/vodici/sokograd.webp",
+    "url": "https://krajinatour.ba/sokograd-kanjon-sokocnice-sipovo/"
+  },
+  {
+    "title": "Vaganska pećina",
+    "alt": "Stalaktiti i stalagmiti u unutrašnjosti Vaganske pećine",
+    "image": "/vodici/vaganska-pecina.webp",
+    "url": "https://krajinatour.ba/vaganska-pecina/"
+  }
+];
+
 const pillars = [
   {
     title: "Održivi & outdoor turizam",
@@ -27,7 +48,7 @@ const pillars = [
   },
 ];
 
-export const metadata = pageMetadata("/", "Priroda, baština i održivi turizam", "Upoznajte Udruženje Staze Krajine iz Banje Luke, istražite lokalne projekte, predložite stazu ili se uključite kao volonter i partner.");
+export const metadata = pageMetadata("/", "Staze, priroda i baština Krajine", "Istražite Janjske otoke, Sokograd i Vagansku pećinu kroz vodiče KrajinaTour.ba. Upoznajte rad Udruženja Staze Krajine i predložite stazu.");
 
 export default function Home() {
   return (
@@ -60,20 +81,24 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-md">
-            <Image
-              src="/hero.jpeg"
-              alt="Staze Krajine outdoor priroda"
-              fill
-              className="object-cover"
-              priority
-            />
+          <div className="grid grid-cols-2 gap-3" aria-label="Vodiči KrajinaTour.ba za okolinu Šipova">
+            {guides.map((guide, i) => (
+              <a key={guide.url} href={guide.url} aria-label={`${guide.title} – vodič na KrajinaTour.ba`}
+                className={`group relative isolate overflow-hidden rounded-2xl bg-forest-900 shadow-sm focus-visible:outline-4 focus-visible:outline-orange-600 ${i === 0 ? "col-span-2 aspect-[2.3]" : "aspect-[1.5]"}`}>
+                <Image src={guide.image} alt={guide.alt} fill priority={i === 0}
+                  sizes={i === 0 ? "(min-width: 768px) 530px, 94vw" : "(min-width: 768px) 260px, 46vw"}
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 text-sm font-semibold !text-white sm:text-base">
+                  {guide.title}<span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
       <Section title="Banjalučka transverzala">
-        <p>Od Mejdana kroz Suturliju do Šibova, naš vodič prati mjesta duž banjalučke transverzale.</p>
+        <p>Od Mejdana kroz Suturliju do Šibova, Banjalučka transverzala povezuje gradske četvrti s izletištima u okolini Banje Luke. U vodiču pratite redoslijed mjesta duž staze. Ako ste nedavno prošli ovom rutom, korisna nam je i mala dopuna: gdje se odvaja put, kako izgleda oznaka ili na kojem je mjestu prilaz promijenjen.</p>
         <a className="mt-4 inline-block font-semibold underline" href="https://krajinatour.ba/banjalucka-transverzala/">Pročitajte vodič na KrajinaTour.ba</a>
       </Section>
       <Section title="Krajina kroz naš kadar" tone="muted">

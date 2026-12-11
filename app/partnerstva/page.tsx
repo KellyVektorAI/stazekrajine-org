@@ -42,7 +42,7 @@ const steps = [
   },
 ];
 
-export const metadata = pageMetadata("/partnerstva", "Partnerstva i mreža", "Kategorije partnera Udruženja građana Staze Krajine i proces prijave za partnerstvo: gradovi, DMO, ugostitelji, donatori i razvojne agencije.");
+export const metadata = pageMetadata("/partnerstva", "Partnerstva s lokalnim zajednicama i vodičima", "Predložite saradnju s Udruženjem Staze Krajine na mapiranju staza, predstavljanju lokalne baštine ili edukaciji domaćina.");
 
 export default function PartnerstvaPage() {
   return (
@@ -74,6 +74,12 @@ export default function PartnerstvaPage() {
         </div>
       </Section>
 
+      <Section title="Šta poslati u prvom prijedlogu">
+        <div className="grid gap-6 text-base leading-7 text-forest-800 md:grid-cols-2">
+          <p>Ako predstavljate mjesnu zajednicu, opišite jednu stazu ili lokalitet na kojem želite raditi. Navedite šta već imate, na primjer skicu puta, fotografije ili kontakt osobe koja poznaje teren. Za zajednički obilazak dodajte okvirni period i mjesto polaska.</p>
+          <p>Ako ste domaćin ili vodič, navedite područje u kojem radite, sezonske uslove i kako provjeriti podatke o vašoj ponudi. Tako razgovor možemo početi od konkretne lokacije i podijeliti zadatke.</p>
+        </div>
+      </Section>
       <Section title="Kako postati partner" tone="muted">
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (

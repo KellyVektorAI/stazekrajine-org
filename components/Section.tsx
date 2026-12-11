@@ -39,7 +39,7 @@ export function Section({
     <section className={tone === "muted" ? "bg-forest-50" : undefined}>
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         {title && (
-          <h2 className="text-2xl font-bold tracking-tight text-forest-900 sm:text-3xl">
+          <h2 className="border-l-4 border-orange-500 pl-4 text-2xl font-bold tracking-tight text-forest-900 sm:text-3xl">
             {title}
           </h2>
         )}

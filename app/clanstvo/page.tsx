@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 
 
 
-export const metadata = pageMetadata("/clanstvo", "Članstvo i kontakt", "Prijavite interes za članstvo, volontiranje ili partnerstvo sa Udruženjem građana Staze Krajine, ili nas kontaktirajte direktno.");
+export const metadata = pageMetadata("/clanstvo", "Članstvo, volontiranje i prijava staze", "Javite se Udruženju Staze Krajine u Banjoj Luci za članstvo, volontiranje ili partnerstvo. Pošaljite opis lokacije, dopunu vodiča ili prijedlog staze.");
 
 export default async function ClanstvoPage({ searchParams }: PageProps<"/clanstvo">) {
   const { interes } = await searchParams;
@@ -27,7 +27,7 @@ export default async function ClanstvoPage({ searchParams }: PageProps<"/clanstv
               Prijava interesa
             </h2>
             <p className="mt-2 text-sm text-forest-700">
-              Polja označena sa * su obavezna.
+              Za prijavu staze upišite naziv najbližeg naselja, opišite prilaz i dodajte poveznicu na kartu ako je imate. Za volontiranje navedite područje koje poznajete i kako biste se željeli uključiti. Polja sa zvjezdicom su obavezna.
             </p>
             <div className="mt-6">
               <ContactForm key={initialInterest} initialInterest={initialInterest} />
