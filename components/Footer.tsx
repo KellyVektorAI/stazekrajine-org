@@ -45,6 +45,7 @@ export function Footer() {
                 {siteConfig.infoEmail}
               </a>
             </li>
+            <li>Kancelarija · <a className="underline" href="tel:+38751891193">+387 51 891 193</a></li>
             <li className="text-forest-300">{siteConfig.address}</li>
           </ul>
         </div>
