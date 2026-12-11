@@ -19,7 +19,7 @@ export function Footer() {
             {siteConfig.description}
           </p>
           <p className="mt-4 text-xs leading-6 text-forest-200">
-            <a className="underline" href="https://www.youtube.com/@UdruzenjeStazeKrajine">YouTube kanal Udruženja</a><br />Turistički portali: <a className="underline" href="https://krajinatour.ba/">KrajinaTour.ba</a> · <a className="underline" href="https://krajinatour.org/">KrajinaTour.org</a>. Tehnološki partner: <a className="underline" href="https://kellyvektor.tech/">„Kelly Vektor AI“ d.o.o.</a>
+            <a className="underline" href="https://www.youtube.com/@UdruzenjeStazeKrajine">YouTube kanal Udruženja</a><br />KrajinaTour na mrežama: <a className="underline" href="https://www.facebook.com/profile.php?id=61595285251474">Facebook</a> · <a className="underline" href="https://www.instagram.com/krajina_tour/">Instagram</a><br />Turistički portali: <a className="underline" href="https://krajinatour.ba/">KrajinaTour.ba</a> · <a className="underline" href="https://krajinatour.org/">KrajinaTour.org</a>. Tehnološki partner: <a className="underline" href="https://kellyvektor.tech/">„Kelly Vektor AI“ d.o.o.</a>
           </p>
         </div>
 
