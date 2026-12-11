@@ -68,6 +68,10 @@ export default function ClanstvoPage() {
                     </a>
                   </dd>
                 </div>
+                <div>
+                  <dt className="font-medium text-forest-500">Kancelarija</dt>
+                  <dd><a className="text-forest-700 underline" href="tel:+38751891193">+387 51 891 193</a></dd>
+                </div>
               </dl>
               <p className="mt-4 text-xs text-forest-500">
                 Napomena: e-mail adrese su aktivne i stabilne, dok se zvanični
